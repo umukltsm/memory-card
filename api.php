@@ -1,10 +1,25 @@
 <?php
 header('Content-Type: application/json');
 try {
-    $pdo = new PDO("mysql:host=localhost;dbname=db_memory_game;charset=utf8", "root", "");
+    $host = getenv('MYSQLHOST');
+    $port = getenv('MYSQLPORT') ?: '3306';
+    $database = getenv('MYSQLDATABASE');
+    $user = getenv('MYSQLUSER');
+    $password = getenv('MYSQLPASSWORD');
+
+    $pdo = new PDO(
+        "mysql:host=$host;port=$port;dbname=$database;charset=utf8mb4",
+        $user,
+        $password
+    );
+
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 } catch (Exception $e) {
-    echo json_encode(['status' => 'error', 'message' => 'Koneksi database gagal: ' . $e->getMessage()]);
+    http_response_code(500);
+    echo json_encode([
+        'status' => 'error',
+        'message' => 'Koneksi database gagal.'
+    ]);
     exit;
 }
 
