@@ -492,7 +492,7 @@ function copyRoomCode() {
 
 function connectToRoom(roomCode) {
     currentRoomCode = roomCode;
-    ws = new WebSocket(`ws://${window.location.hostname}:8765`);
+    ws = new WebSocket("wss://memory-card-production-b28e1491.up.railway.app");
 
     ws.onopen = () => {
         ws.send(JSON.stringify({
