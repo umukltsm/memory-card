@@ -2,15 +2,17 @@ import asyncio
 import json
 import random
 import time
+import os
 import websockets
 import mysql.connector
 
 def get_db():
     return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="",
-        database="db_memory_game"
+        host=os.environ["MYSQLHOST"],
+        port=int(os.environ["MYSQLPORT"]),
+        user=os.environ["MYSQLUSER"],
+        password=os.environ["MYSQLPASSWORD"],
+        database=os.environ["MYSQLDATABASE"]
     )
 
 # Setiap kategori berisi 12 gambar (cukup untuk Ronde 1 s/d Ronde 5 = 12 pasang / 24 kartu)
