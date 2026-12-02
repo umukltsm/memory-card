@@ -380,6 +380,17 @@ async def handle_client(websocket):
                     continue
 
                 room["players"].append({"name": player_name, "score": 0, "ws": websocket})
+                
+                db = get_db()
+                cur = db.cursor()
+                cur.execute(
+                    "UPDATE rooms SET current_players = %s WHERE room_code = %s",
+                    (len(room["players"]), room_code)
+                )
+                db.commit()
+                cur.close()
+                db.close()
+                
                 await broadcast(room_code, {
                     "type": "room_update",
                     "room": {
@@ -518,6 +529,16 @@ async def handle_client(websocket):
             leaver_name = player_name or "Pemain"
             room["players"] = [p for p in room["players"] if p["ws"] != websocket]
 
+            db = get_db()
+            cur = db.cursor()
+            cur.execute(
+                "UPDATE rooms SET current_players = %s WHERE room_code = %s",
+                (len(room["players"]), current_room)
+            )
+            db.commit()
+            cur.close()
+            db.close()
+            
             if not room["players"]:
                 cancel_turn_timer(current_room)
                 db = get_db()
